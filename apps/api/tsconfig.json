@@ -1,0 +1,13 @@
+{
+  "extends": "@agentic-coding-assistant/typescript-config/node",
+  "compilerOptions": {
+    "isolatedModules": true,
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "strictPropertyInitialization": false,
+    "types": ["vitest/globals", "node"],
+    "removeComments": true,
+    "incremental": true,
+    "outDir": "./dist"
+  }
+}

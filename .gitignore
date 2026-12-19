@@ -1,0 +1,10 @@
+# Environment files
+node_modules/
+dist/
+coverage/
+.vscode/
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store

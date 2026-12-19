@@ -1,0 +1,14 @@
+{
+  "name": "@agentic-coding-assistant/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./tasks": "./src/tasks/index.ts",
+    "./sessions": "./src/sessions/index.ts",
+    "./agents": "./src/agents/index.ts",
+    "./tools": "./src/tools/index.ts",
+    "./events": "./src/events/index.ts"
+  }
+}

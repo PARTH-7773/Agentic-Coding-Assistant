@@ -1,0 +1,17 @@
+{
+  "name": "agentic-coding-assistant",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "bun@1.4.0",
+  "engines": {
+    "node": "26.15.1",
+    "bun": "1.4.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "devDependencies": {
+    "typescript": "^6"
+  }
+}

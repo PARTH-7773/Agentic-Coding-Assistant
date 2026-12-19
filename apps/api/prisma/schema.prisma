@@ -1,0 +1,101 @@
+generator client {
+    provider = "prisma-client"
+    output   = "../src/generated/prisma"
+}
+
+datasource db {
+    provider = "postgresql"
+}
+
+enum SessionStatus {
+    ACTIVE
+    PAUSED
+    COMPLETED
+}
+
+enum TaskStatus {
+    QUEUED
+    RUNNING
+    WAITING
+    COMPLETED
+    FAILED
+    CANCELLED
+}
+
+enum MessageRole {
+    USER
+    ASSISTANT
+    SYSTEM
+}
+
+model User {
+    id        String   @id @default(uuid()) @db.Uuid
+    email     String   @unique @db.VarChar(255)
+    name      String?
+    createdAt DateTime @default(now()) @map("created_at")
+    updatedAt DateTime @updatedAt @map("updated_at")
+
+    workspaces Workspace[]
+
+    @@map("users")
+}
+
+model Workspace {
+    id        String    @id @default(uuid()) @db.Uuid
+    userId    String?   @map("user_id") @db.Uuid
+    name      String
+    rootPath  String    @map("root_path")
+    createdAt DateTime  @default(now()) @map("created_at")
+    updatedAt DateTime  @updatedAt @map("updated_at")
+    user      User?     @relation(fields: [userId], references: [id], onDelete: Cascade)
+    sessions  Session[]
+
+    @@index([userId])
+    @@map("workspaces")
+}
+
+model Session {
+    id          String        @id @default(uuid()) @db.Uuid
+    workspaceId String?       @map("workspace_id") @db.Uuid
+    title       String
+    status      SessionStatus @default(ACTIVE)
+    createdAt   DateTime      @default(now()) @map("created_at")
+    updatedAt   DateTime      @updatedAt @map("updated_at")
+
+    workspace Workspace? @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+    tasks     Task[]
+    messages  Message[]
+
+    @@index([workspaceId])
+    @@map("sessions")
+}
+
+model Task {
+    id             String     @id @default(uuid()) @db.Uuid
+    sessionId      String     @map("session_id") @db.Uuid
+    description    String     @db.Text
+    status         TaskStatus @default(QUEUED)
+    priority       Int        @default(0)
+    idempotencyKey String?    @unique @map("idempotency_key")
+    startedAt      DateTime?  @map("started_at")
+    completedAt    DateTime?  @map("completed_at")
+    createdAt      DateTime   @default(now()) @map("created_at")
+    updatedAt      DateTime   @updatedAt @map("updated_at")
+
+    session Session @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+    @@index([sessionId, status])
+    @@map("tasks")
+}
+
+model Message {
+    id        String      @id @default(uuid()) @db.Uuid
+    sessionId String?     @map("session_id") @db.Uuid
+    role      MessageRole
+    content   String      @db.Text
+    createdAt DateTime    @default(now()) @map("created_at")
+    session   Session?    @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+    @@index([sessionId, createdAt])
+    @@map("messages")
+}
