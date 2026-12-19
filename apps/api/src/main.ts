@@ -34,6 +34,8 @@ async function bootstrap() {
       },
     }),
   );
+
+  app.enableShutdownHooks();
   await app.listen(port);
   console.log(`Application running at http://localhost:${port}/api/v1`);
 }
