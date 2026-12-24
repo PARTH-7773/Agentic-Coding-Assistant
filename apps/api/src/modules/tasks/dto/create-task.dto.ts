@@ -14,5 +14,5 @@ export class CreateTaskDto {
   description!: string;
 
   @IsUUID()
-  workspaceId: string;
+  sessionId!: string;
 }

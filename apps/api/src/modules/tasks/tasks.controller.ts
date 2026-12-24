@@ -10,7 +10,7 @@ export class TasksController {
   create(@Body() createtaskDto: CreateTaskDto) {
     return this.tasksService.createTask(
       createtaskDto.description,
-      createtaskDto.workspaceId,
+      createtaskDto.sessionId,
     );
 
     // return {
