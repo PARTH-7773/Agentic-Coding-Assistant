@@ -8,6 +8,7 @@ import { PrismaService } from './prisma/prisma.service.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { SessionModule } from './modules/sessions/session.module.js';
 import { WorkspacesModule } from './modules/workspaces/workspaces.module.js';
+import { HealthModule } from './modules/health/health.module.js';
 
 @Module({
   imports: [
@@ -17,6 +18,7 @@ import { WorkspacesModule } from './modules/workspaces/workspaces.module.js';
       validationSchema: envValidationSchema,
       // validationOptions: { abortEarly: false },
     }),
+    HealthModule,
     TasksModule,
     PrismaModule,
     SessionModule,
