@@ -15,5 +15,5 @@ export class CreateWorkspaceDto {
     @IsOptional()
     @IsString()
     @MaxLength(500)
-    desciption?:string
+    description?:string
 }

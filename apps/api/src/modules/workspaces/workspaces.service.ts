@@ -26,6 +26,7 @@ export class WorkspacesService {
       data: {
         name: dto.name,
         rootPath: dto.rootPath,
+        description:dto.description
       },
     });
   }
