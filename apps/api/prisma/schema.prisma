@@ -45,7 +45,7 @@ model Workspace {
     userId      String?   @map("user_id") @db.Uuid
     name        String
     rootPath    String    @map("root_path")
-    description String
+    description String?
     createdAt   DateTime  @default(now()) @map("created_at")
     updatedAt   DateTime  @updatedAt @map("updated_at")
     user        User?     @relation(fields: [userId], references: [id], onDelete: Cascade)

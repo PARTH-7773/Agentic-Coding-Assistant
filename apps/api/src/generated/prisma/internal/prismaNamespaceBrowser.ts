@@ -90,6 +90,7 @@ export const WorkspaceScalarFieldEnum = {
   userId: 'userId',
   name: 'name',
   rootPath: 'rootPath',
+  description: 'description',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

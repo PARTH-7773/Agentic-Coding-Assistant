@@ -18,15 +18,17 @@ export class WorkspacesService {
     });
 
     if (existingWorkspace) {
-      throw new ConflictException(
-        'A workspace with this root path already exist.',
-      );
+      throw new ConflictException({
+        success: false,
+        message: 'A workspace with this root path already exist.',
+        statusCode: 409,
+      });
     }
     return this.prisma.workspace.create({
       data: {
         name: dto.name,
         rootPath: dto.rootPath,
-        description:dto.description
+        description: dto.description,
       },
     });
   }
