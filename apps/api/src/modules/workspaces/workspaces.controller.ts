@@ -14,16 +14,13 @@ import { WorkspacesService } from './workspaces.service.js';
 import { CreateWorkspaceDto } from './dto/create-workspace.dto.js';
 import { createApiResponese } from '../../common/utils/api-response.util.js';
 
-@Controller('workspaces')
+@Controller('workspace')
 export class WorkspacesController {
   constructor(private readonly workspaceService: WorkspacesService) {}
 
-  @Post()
+  @Post('create')
   @HttpCode(HttpStatus.CREATED)
-  async createWorkspaces(
-    @Body() dto: CreateWorkspaceDto,
-    @Req() request: Request,
-  ) {
+  async createWorkspaces(@Body() dto: CreateWorkspaceDto) {
     const workspace = await this.workspaceService.createWorkspace(dto);
 
     return createApiResponese(
@@ -33,8 +30,8 @@ export class WorkspacesController {
     );
   }
 
-  @Get()
-  async getAllWorkspaces(@Req() request: Request) {
+  @Get('all')
+  async getAllWorkspaces() {
     const workspaces = await this.workspaceService.getAllWorkspaces();
 
     return createApiResponese(
@@ -45,7 +42,7 @@ export class WorkspacesController {
   }
 
   @Get(':id')
-  async getWorkspaceById(@Param('id') id: string, @Req() request: Request) {
+  async getWorkspaceById(@Param('id') id: string) {
     const workspace = await this.workspaceService.getWorkspacesById(id);
 
     return createApiResponese(

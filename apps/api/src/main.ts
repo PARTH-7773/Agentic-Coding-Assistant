@@ -1,15 +1,21 @@
-import { NestFactory } from '@nestjs/core';
+import { HttpAdapterHost, NestFactory } from '@nestjs/core';
 import { ConfigService } from '@nestjs/config';
-import { BadRequestException, ValidationPipe } from '@nestjs/common';
+import {
+  BadRequestException,
+  HttpException,
+  ValidationPipe,
+} from '@nestjs/common';
 import { AppModule } from './app.module.js';
+import { HttpExceptionFilter } from './common/filters/http-exeption.filter.js';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
   const configService = app.get(ConfigService);
   const port = configService.get<number>('PORT', 8080);
-  app.setGlobalPrefix('api/v1');
+  const httpAdapterHost = app.get(HttpAdapterHost);
 
+  app.setGlobalPrefix('api/v1');
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
@@ -34,8 +40,9 @@ async function bootstrap() {
       },
     }),
   );
-
+  app.useGlobalFilters(new HttpExceptionFilter(httpAdapterHost));
   app.enableShutdownHooks();
+
   await app.listen(port, () => {
     console.log(`Application running at http://localhost:${port}/api/v1`);
   });
